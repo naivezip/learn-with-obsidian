@@ -1,7 +1,8 @@
 ---
 name: learn-with-obsidian
-description: >-
-  将用户从未上过的课程或原始学习资料（链接、视频、文章、PPT、教材章节、原始文档）通过 opencli 获取完整内容，整理为自洽、教材级的 Obsidian Markdown 讲义笔记库（含课程导航 MOC、连续编号讲义、术语悬停双链、速查表与主动回忆自测）。当用户提供学习源要求整理成 Obsidian 讲义、初始化课程笔记库、续写下一讲，或基于原课内容更新术语表与速查页时使用。
+description: 通过 opencli 获取指定课程或原始学习资料，整理为教材级 Obsidian Markdown 讲义笔记库。
+disable-model-invocation: true
+argument-hint: "提供课程链接、视频、文章或原始资料路径"
 ---
 
 # Learn with Obsidian

@@ -48,8 +48,8 @@ npx skills add ./learn-with-obsidian -g -y
 
 ## 使用示例
 
-在目标课程的 Obsidian 笔记库目录下启动对话，直接发送：
+本技能默认设置 `disable-model-invocation: true`（不自动触发，零常驻上下文消耗）。在目标课程的 Obsidian 笔记库目录下启动对话，通过 `/learn-with-obsidian` 显式调用：
 
-- 「用 learn-with-obsidian 把这个视频整理成第 1 讲：`<课程链接>`」
-- 「继续用 learn-with-obsidian 整理下一章，我已经学过微积分但没学过线代，推导请展开写。」
-- 「把这份教材 PDF 第 3 章整理进当前课程库，并同步更新术语表和公式速查页。」
+- 「`/learn-with-obsidian` 把这个视频整理成第 1 讲：`<课程链接>`」
+- 「`/learn-with-obsidian` 继续整理下一章，我已经学过微积分但没学过线代，推导请展开写。」
+- 「`/learn-with-obsidian` 把这份教材 PDF 第 3 章整理进当前课程库，并同步更新术语表和公式速查页。」
