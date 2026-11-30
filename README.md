@@ -1,14 +1,14 @@
-# Learn to Obsidian Skill
+# Learn with Obsidian Skill
 
 一个可安装的 Agent Skill，用于在多轮会话中通过 `opencli` 获取用户指定课程或原始学习资料的完整内容，并整理为**自洽、教材级质量的 Obsidian Markdown 讲义笔记库**。
 
 ## 目录结构
 
 ```text
-learn-to-obsidian/
+learn-with-obsidian/
 ├── README.md
 └── skills/
-    └── learn-to-obsidian/
+    └── learn-with-obsidian/
         ├── SKILL.md                       # 核心技能指令与工作流
         └── references/
             ├── obsidian-templates.md      # 课程导航、讲义、术语表与 NOTES.md 模板
@@ -22,24 +22,24 @@ learn-to-obsidian/
 从 GitHub 一键全局安装：
 
 ```bash
-npx skills add naivezip/learn-to-obsidian -g -y
+npx skills add naivezip/learn-with-obsidian -g -y
 ```
 
 或者从本地克隆目录安装：
 
 ```bash
-npx skills add ./learn-to-obsidian -g -y
+npx skills add ./learn-with-obsidian -g -y
 ```
 
 ### 方式二：手动复制到对应 Agent 的 Skills 目录
 
-将 `skills/learn-to-obsidian` 文件夹复制到以下任一目录：
+将 `skills/learn-with-obsidian` 文件夹复制到以下任一目录：
 
 - **通用 / 跨 Agent 全局目录**（Antigravity、Codex、Claude Code 等）：
-  - Windows: `%USERPROFILE%\.agents\skills\learn-to-obsidian`
-  - macOS / Linux: `~/.agents/skills/learn-to-obsidian`
+  - Windows: `%USERPROFILE%\.agents\skills\learn-with-obsidian`
+  - macOS / Linux: `~/.agents/skills/learn-with-obsidian`
 - **仅当前项目生效**（项目根目录）：
-  - `.agents/skills/learn-to-obsidian`
+  - `.agents/skills/learn-with-obsidian`
 
 ## 前置依赖
 
@@ -50,6 +50,6 @@ npx skills add ./learn-to-obsidian -g -y
 
 在目标课程的 Obsidian 笔记库目录下启动对话，直接发送：
 
-- 「用 learn-to-obsidian 把这个视频整理成第 1 讲：`<课程链接>`」
-- 「继续用 learn-to-obsidian 整理下一章，我已经学过微积分但没学过线代，推导请展开写。」
+- 「用 learn-with-obsidian 把这个视频整理成第 1 讲：`<课程链接>`」
+- 「继续用 learn-with-obsidian 整理下一章，我已经学过微积分但没学过线代，推导请展开写。」
 - 「把这份教材 PDF 第 3 章整理进当前课程库，并同步更新术语表和公式速查页。」

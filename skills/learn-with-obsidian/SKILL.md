@@ -1,10 +1,10 @@
 ---
-name: learn-to-obsidian
+name: learn-with-obsidian
 description: >-
   将用户从未上过的课程或原始学习资料（链接、视频、文章、PPT、教材章节、原始文档）通过 opencli 获取完整内容，整理为自洽、教材级的 Obsidian Markdown 讲义笔记库（含课程导航 MOC、连续编号讲义、术语悬停双链、速查表与主动回忆自测）。当用户提供学习源要求整理成 Obsidian 讲义、初始化课程笔记库、续写下一讲，或基于原课内容更新术语表与速查页时使用。
 ---
 
-# Learn to Obsidian
+# Learn with Obsidian
 
 把用户提供的原始学习资料转化为**自洽、教材级质量**的 Obsidian Markdown 讲义库，帮助零前置接触的读者从原版材料中系统掌握全部知识。
 
