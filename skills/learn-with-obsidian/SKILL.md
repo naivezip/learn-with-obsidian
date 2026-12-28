@@ -1,6 +1,6 @@
 ---
 name: learn-with-obsidian
-description: 通过 opencli 获取指定课程或原始学习资料，整理为教材级 Obsidian Markdown 讲义笔记库。
+description: 通过 opencli 获取指定课程或原始学习资料，整理为教材级 Obsidian Markdown 讲义笔记库（可选同步至 Gemini Notebook 伴学）。
 disable-model-invocation: true
 argument-hint: "提供课程链接、视频、文章或原始资料路径"
 ---
@@ -40,7 +40,7 @@ argument-hint: "提供课程链接、视频、文章或原始资料路径"
 
 ### Step 1：读取笔记库上下文
 
-1. 读取 `./NOTES.md`、`./0000-课程导航.md` 与 `./reference/术语表.md`（若已存在）。
+1. 读取 `./NOTES.md`、`./0000-课程导航.md`（含其中可选的 `notebook` 绑定字段）与 `./reference/术语表.md`（若已存在）。
 2. 若当前目录尚未初始化，在首次产出时一并创建 `./0000-课程导航.md`、`./reference/术语表.md` 和 `./NOTES.md`。
 3. 如用户表达了新的学习偏好（前置水平、译名习惯、推导详略、Obsidian 属性/标签要求），立即同步记录到 `./NOTES.md`。
 
@@ -101,6 +101,7 @@ argument-hint: "提供课程链接、视频、文章或原始资料路径"
 3. **更新 `./0000-课程导航.md`**：补充新讲义与速查页双链、更新已覆盖核心概念清单与待解答问题。
 4. **回填上一篇 `next` 链接**：若存在上一篇讲义，更新其 Frontmatter 中的 `next: "[[当前讲义文件名]]"`。
 5. **更新 `./NOTES.md`**：若本轮识别出新的用户学习偏好，同步记录。
+6. **（可选）同步至 Gemini Notebook**：仅当 `./0000-课程导航.md` 中 `notebook` 字段非空，或用户本轮明确要求绑定/同步至 Gemini Notebook 时执行。在本地文件全部落盘后，参照 [`references/opencli-workflow.md`](references/opencli-workflow.md) 第 5 节规范，完成课程 Notebook 绑定并将远端尚未收录的 `./lessons/000x-<主题名>.md` 追加上传为来源（若遇未登录或会话异常，如实提示即可，绝不阻塞本地交付）。
 
 ## 最终自检清单（交付前逐项核对）
 
@@ -110,3 +111,4 @@ argument-hint: "提供课程链接、视频、文章或原始资料路径"
 - [ ] 讲义首次出现的术语是否已用 `[[术语表#术语名（English Term）|术语名]]` 链接，且在 `./reference/术语表.md` 中存在对应三级标题？
 - [ ] 自测区是否包含 3–5 题、答案折叠在 `[!success]-` 中，且选择题各选项长度与句式结构均衡？
 - [ ] `./0000-课程导航.md` 与上一篇讲义的 `next` 属性是否已同步更新？
+- [ ] 若课程已绑定或本轮启用了 Gemini Notebook，是否已按远端 `source-list` 幂等同步缺失讲义（或如实汇报登录状态）？

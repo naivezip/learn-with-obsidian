@@ -1,6 +1,6 @@
-# `opencli` 源材料获取与备份规范
+# `opencli` 源材料获取与 Gemini Notebook 同步规范
 
-仅在用户明确提供外部链接、视频、平台帖子或文档源时使用 `opencli`；**绝不主动搜索用户未提供的外部资料**。
+抓取源材料时，仅针对用户明确提供的外部链接、视频、平台帖子或文档源调用 `opencli`；**绝不主动搜索用户未提供的外部资料**。
 
 ## 1. 命令发现（以本地 `opencli` 帮助为准）
 
@@ -42,3 +42,22 @@ opencli <site> --help -f json
 1. **已成功获取的部分**（起止位置或字段）；
 2. **缺失或截断的部分**（具体缺哪些章节/图表/公式）；
 3. **建议的补充方式**（例如请用户粘贴缺失片段、提供字幕文件、上传 PPT/PDF 或截图，或确认仅基于已获取范围先行整理）。
+
+## 5. Gemini Notebook 伴学同步规范（可选）
+
+仅在 `./0000-课程导航.md` 的 Frontmatter 中 `notebook` 字段已非空，或用户本轮明确要求绑定/同步至 Gemini Notebook（`notebook.google.com`）时执行；未启用时完全跳过。
+
+1. **绑定与创建（`opencli notebooklm` 适配器）**：
+   - 调用前可通过 `opencli notebooklm --help -f json` 核对当前版本参数。
+   - **指定链接或 ID**：若用户提供了 Gemini Notebook URL 或 UUID，规范化为 `https://notebook.google.com/notebook/<uuid>` 写入 `./0000-课程导航.md` 的 `notebook` 字段。
+   - **自动复用或新建**：若用户仅要求同步但未提供链接，先执行 `opencli notebooklm list` 查找是否存在与课程同名（或用户指定名称）的 Notebook；匹配则直接复用其 `url`，否则执行 `opencli notebooklm create "<课程名称>" --execute` 新建，并将返回的 `url` 写回 `./0000-课程导航.md` 的 `notebook` 字段。
+2. **同步粒度与远端幂等补传**：
+   - **仅上传定稿讲义**：默认只将 `./lessons/000x-<主题名>.md` 作为来源（Source）上传（除非用户显式点名额外同步某份 `./reference/<速查主题>.md`）。不上传未经整理的原始字幕，也不上传每轮动态改写的 `0000-课程导航.md` 与 `术语表.md`（`opencli notebooklm` 无删除/覆盖接口，重复上传动态文件会产生历史冗余副本）。
+   - **按文件名去重与历史补齐**：先执行 `opencli notebooklm open <notebook>` 与 `opencli notebooklm source-list` 读取远端已有来源标题；对比本地 `./lessons/*.md` 文件名（同时兼容匹配带 `.md` 与不带 `.md` 后缀的 `title`），自动跳过已存在的讲义，仅对远端缺失的讲义逐一执行：
+     ```bash
+     opencli notebooklm add-source <notebook> --file ./lessons/000x-<主题名>.md --execute
+     ```
+     若用户在课程中途才首次绑定，该比对逻辑会自动把前序未同步的历史讲义一并补齐。
+3. **本地优先与非阻塞降级**：
+   - 必须在本地讲义、术语表、速查页与 `0000-课程导航.md` 全部写入落盘后，再执行远端同步。
+   - 若执行 `opencli notebooklm` 时遇到未登录、浏览器会话过期或桥接异常，**绝不阻塞或回滚本地讲义交付**：如实告知本地讲义已完成，并提示用户执行 `opencli notebooklm login` 完成认证（下次同步时将自动检测并补传缺失讲义）。
