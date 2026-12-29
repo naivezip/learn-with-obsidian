@@ -2,7 +2,7 @@
 
 一个可安装的 Agent Skill，用于在多轮会话中通过 `opencli` 获取用户指定课程或原始学习资料的完整内容，并整理为**自洽、教材级质量的 Obsidian Markdown 讲义笔记库**。
 
-**建议搭配 Gemini Notebook 使用**：按需将课程库绑定至专属 Gemini Notebook（`notebook.google.com`）后，每讲定稿讲义可自动同步为云端来源，方便在 Gemini 中跨章节伴学追问与复习。
+**🌟建议搭配 Gemini Notebook 使用🌟**：按需将课程库绑定至专属 Gemini Notebook（`notebook.google.com`）后，每讲定稿讲义可自动同步为云端来源，方便在 Gemini 中跨章节伴学追问与复习。
 
 ## 目录结构
 
